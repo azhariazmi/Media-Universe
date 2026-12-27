@@ -1,26 +1,32 @@
 
 import { loadPlaylist } from "./playlist.js";
+
 import {
   initTV,
   playFavoriteTV,
   searchTV
 } from "./tv.js";
+
 import {
   initRadio,
   playFavoriteRadio,
   searchRadio
 } from "./radio.js";
+
 import {
   getFavorites,
   isFavorite,
   toggleFavorite
 } from "./favorites.js";
 
+const IPTV_PAGE_SIZE = 10;
+
 let tvLoaded = false;
 let radioLoaded = false;
 let iptvLoaded = false;
 let iptvLoading = false;
 let iptvChannels = [];
+let iptvPage = 1;
 
 const pages = ["tv", "radio", "explore", "favorites"];
 
@@ -180,8 +186,26 @@ function renderFavorites() {
 }
 
 /* ---------------------------------
-   EXPLORE IPTV
+   EXPLORE IPTV PAGINATION
 --------------------------------- */
+
+function getIPTVPaginationElement() {
+  let pagination = getElement("iptvPagination");
+
+  if (!pagination) {
+    pagination = document.createElement("div");
+    pagination.id = "iptvPagination";
+    pagination.className = "pagination";
+    pagination.setAttribute("aria-label", "IPTV channel pages");
+
+    getElement("iptvGrid").insertAdjacentElement(
+      "afterend",
+      pagination
+    );
+  }
+
+  return pagination;
+}
 
 async function loadIPTV() {
   const source = getElement("iptvSource");
@@ -190,7 +214,9 @@ async function loadIPTV() {
   const empty = getElement("iptvEmpty");
 
   if (!source || !status || !grid || !empty) {
-    console.error("Explore IPTV elements are missing from index.html.");
+    console.error(
+      "Explore IPTV elements are missing from index.html."
+    );
     return;
   }
 
@@ -198,8 +224,11 @@ async function loadIPTV() {
 
   iptvLoading = true;
   iptvLoaded = false;
+  iptvPage = 1;
 
   grid.replaceChildren();
+  getIPTVPaginationElement().replaceChildren();
+
   empty.hidden = true;
   status.textContent = "Loading IPTV directory...";
 
@@ -249,9 +278,22 @@ function renderIPTV(list) {
     );
   });
 
+  const totalPages = Math.max(
+    1,
+    Math.ceil(filtered.length / IPTV_PAGE_SIZE)
+  );
+
+  iptvPage = Math.min(iptvPage, totalPages);
+
+  const start = (iptvPage - 1) * IPTV_PAGE_SIZE;
+  const visibleChannels = filtered.slice(
+    start,
+    start + IPTV_PAGE_SIZE
+  );
+
   grid.replaceChildren();
 
-  filtered.forEach(channel => {
+  visibleChannels.forEach(channel => {
     const card = document.createElement("article");
     card.className = "channel-card";
 
@@ -310,11 +352,14 @@ function renderIPTV(list) {
 
     const favorite = document.createElement("button");
     favorite.className = "favorite-btn";
-    favorite.textContent = isFavorite(favoriteItem) ? "♥" : "♡";
+    favorite.textContent =
+      isFavorite(favoriteItem) ? "♥" : "♡";
+
     favorite.classList.toggle(
       "saved",
       isFavorite(favoriteItem)
     );
+
     favorite.setAttribute("aria-label", "Toggle favourite");
 
     favorite.addEventListener("click", () => {
@@ -333,17 +378,90 @@ function renderIPTV(list) {
   });
 
   empty.hidden = filtered.length > 0;
+
+  renderIPTVPagination(
+    totalPages,
+    start,
+    visibleChannels.length,
+    filtered.length
+  );
+}
+
+function renderIPTVPagination(
+  totalPages,
+  start,
+  visibleCount,
+  totalCount
+) {
+  const pagination = getIPTVPaginationElement();
+
+  pagination.replaceChildren();
+
+  if (totalCount === 0) return;
+
+  const summary = document.createElement("span");
+  summary.className = "pagination-summary";
+  summary.textContent =
+    `Showing ${start + 1}–${start + visibleCount} of ${totalCount}`;
+
+  const controls = document.createElement("div");
+  controls.className = "pagination-controls";
+
+  const previous = document.createElement("button");
+  previous.type = "button";
+  previous.className = "page-btn";
+  previous.textContent = "← Previous";
+  previous.disabled = iptvPage === 1;
+
+  previous.addEventListener("click", () => {
+    if (iptvPage > 1) {
+      iptvPage--;
+      renderIPTV(iptvChannels);
+
+      getElement("iptvGrid").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+
+  const pageLabel = document.createElement("span");
+  pageLabel.className = "page-number";
+  pageLabel.textContent = `Page ${iptvPage} of ${totalPages}`;
+
+  const next = document.createElement("button");
+  next.type = "button";
+  next.className = "page-btn";
+  next.textContent = "Next →";
+  next.disabled = iptvPage >= totalPages;
+
+  next.addEventListener("click", () => {
+    if (iptvPage < totalPages) {
+      iptvPage++;
+      renderIPTV(iptvChannels);
+
+      getElement("iptvGrid").scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
+    }
+  });
+
+  controls.append(previous, pageLabel, next);
+  pagination.append(summary, controls);
 }
 
 /* IPTV source selector */
 
 getElement("iptvSource")?.addEventListener("change", () => {
+  iptvPage = 1;
   loadIPTV();
 });
 
 /* IPTV search */
 
 getElement("iptvSearch")?.addEventListener("input", () => {
+  iptvPage = 1;
   renderIPTV(iptvChannels);
 });
 
@@ -363,40 +481,44 @@ getElement("searchToggle")?.addEventListener("click", () => {
   }
 });
 
-getElement("globalSearch")?.addEventListener("input", async event => {
-  const query = event.target.value;
+getElement("globalSearch")?.addEventListener(
+  "input",
+  async event => {
+    const query = event.target.value;
 
-  const tvPage = getElement("page-tv");
-  const radioPage = getElement("page-radio");
-  const explorePage = getElement("page-explore");
+    const tvPage = getElement("page-tv");
+    const radioPage = getElement("page-radio");
+    const explorePage = getElement("page-explore");
 
-  if (tvPage?.classList.contains("active")) {
-    await ensureTV();
-    searchTV(query);
-    return;
-  }
-
-  if (radioPage?.classList.contains("active")) {
-    await ensureRadio();
-    searchRadio(query);
-    return;
-  }
-
-  if (explorePage?.classList.contains("active")) {
-    const exploreSearch = getElement("iptvSearch");
-
-    if (exploreSearch) {
-      exploreSearch.value = query;
-      renderIPTV(iptvChannels);
+    if (tvPage?.classList.contains("active")) {
+      await ensureTV();
+      searchTV(query);
+      return;
     }
 
-    return;
-  }
+    if (radioPage?.classList.contains("active")) {
+      await ensureRadio();
+      searchRadio(query);
+      return;
+    }
 
-  showPage("tv");
-  await ensureTV();
-  searchTV(query);
-});
+    if (explorePage?.classList.contains("active")) {
+      const exploreSearch = getElement("iptvSearch");
+
+      if (exploreSearch) {
+        exploreSearch.value = query;
+        iptvPage = 1;
+        renderIPTV(iptvChannels);
+      }
+
+      return;
+    }
+
+    showPage("tv");
+    await ensureTV();
+    searchTV(query);
+  }
+);
 
 /* ---------------------------------
    THEME
@@ -405,7 +527,8 @@ getElement("globalSearch")?.addEventListener("input", async event => {
 getElement("themeToggle")?.addEventListener("click", () => {
   document.body.classList.toggle("light-mode");
 
-  const isLight = document.body.classList.contains("light-mode");
+  const isLight =
+    document.body.classList.contains("light-mode");
 
   try {
     localStorage.setItem(
@@ -413,20 +536,27 @@ getElement("themeToggle")?.addEventListener("click", () => {
       isLight ? "light" : "dark"
     );
   } catch (error) {
-    console.warn("Unable to save theme preference:", error);
+    console.warn(
+      "Unable to save theme preference:",
+      error
+    );
   }
 });
 
 /* Restore saved theme */
 
 try {
-  const savedTheme = localStorage.getItem("your-universe-theme");
+  const savedTheme =
+    localStorage.getItem("your-universe-theme");
 
   if (savedTheme === "light") {
     document.body.classList.add("light-mode");
   }
 } catch (error) {
-  console.warn("Unable to restore theme preference:", error);
+  console.warn(
+    "Unable to restore theme preference:",
+    error
+  );
 }
 
 /* ---------------------------------
@@ -434,7 +564,9 @@ try {
 --------------------------------- */
 
 window.addEventListener("favorites-changed", () => {
-  if (getElement("page-favorites")?.classList.contains("active")) {
+  if (
+    getElement("page-favorites")?.classList.contains("active")
+  ) {
     renderFavorites();
   }
 });
@@ -450,7 +582,10 @@ showPage("tv");
    SERVICE WORKER
 --------------------------------- */
 
-if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
+if (
+  "serviceWorker" in navigator &&
+  location.protocol.startsWith("http")
+) {
   window.addEventListener("load", () => {
     navigator.serviceWorker.register("./sw.js")
       .catch(error => {
