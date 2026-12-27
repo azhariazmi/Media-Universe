@@ -1,7 +1,14 @@
 
 import { loadPlaylist } from "./playlist.js";
-import { playTV, stopTV } from "./player.js";
-import { isFavorite, toggleFavorite } from "./favorites.js";
+import {
+  playTV,
+  stopTV,
+  getActivePlayerEngine
+} from "./player.js";
+import {
+  isFavorite,
+  toggleFavorite
+} from "./favorites.js";
 
 const DEFAULT_TV = "station/tv/default.m3u";
 const PAGE_SIZE = 10;
@@ -9,6 +16,7 @@ const PAGE_SIZE = 10;
 let channels = [];
 let filteredChannels = [];
 let currentPage = 1;
+let playerEventsBound = false;
 
 const grid = document.getElementById("tvGrid");
 const video = document.getElementById("tvVideo");
@@ -16,7 +24,6 @@ const placeholder = document.getElementById("tvPlaceholder");
 const status = document.getElementById("tvStatus");
 const nowPlaying = document.getElementById("tvNowPlaying");
 
-// Create pagination controls automatically.
 function getPaginationElement() {
   let pagination = document.getElementById("tvPagination");
 
@@ -25,10 +32,55 @@ function getPaginationElement() {
     pagination.id = "tvPagination";
     pagination.className = "pagination";
     pagination.setAttribute("aria-label", "TV channel pages");
+
     grid.insertAdjacentElement("afterend", pagination);
   }
 
   return pagination;
+}
+
+function bindPlayerEvents() {
+  if (playerEventsBound || !video) return;
+
+  playerEventsBound = true;
+
+  video.addEventListener("playing", () => {
+    status.textContent =
+      `Playing with ${getActivePlayerEngine() || "browser player"}.`;
+
+    placeholder.classList.add("hidden");
+  });
+
+  video.addEventListener("waiting", () => {
+    status.textContent = "Buffering stream...";
+  });
+
+  video.addEventListener("stalled", () => {
+    status.textContent = "Stream stalled. Waiting for data...";
+  });
+
+  video.addEventListener("error", () => {
+    const code = video.error?.code;
+
+    const reasons = {
+      1: "Playback was aborted.",
+      2: "A network error interrupted the stream.",
+      3: "The stream format or codec could not be decoded.",
+      4: "The stream format or source is not supported."
+    };
+
+    status.textContent =
+      `Playback error: ${reasons[code] || "The browser could not play this stream."}`;
+
+    placeholder.classList.remove("hidden");
+  });
+
+  video.addEventListener("stream-player-error", event => {
+    status.textContent =
+      `Playback failed: ${event.detail?.message || "Unknown player error."}`;
+
+    placeholder.classList.remove("hidden");
+  });
 }
 
 function createCard(channel) {
@@ -43,6 +95,7 @@ function createCard(channel) {
 
   if (channel.logo) {
     const img = document.createElement("img");
+
     img.src = channel.logo;
     img.alt = "";
     img.loading = "lazy";
@@ -76,18 +129,33 @@ function createCard(channel) {
   const playButton = document.createElement("button");
   playButton.className = "card-play";
   playButton.textContent = "▶ Watch";
-  playButton.addEventListener("click", () => playChannel(channel));
+
+  playButton.addEventListener("click", () => {
+    playChannel(channel);
+  });
 
   const favButton = document.createElement("button");
   favButton.className = "favorite-btn";
-  favButton.textContent = isFavorite({ ...channel, type: "tv" }) ? "♥" : "♡";
-  favButton.classList.toggle("saved", favButton.textContent === "♥");
+
+  favButton.textContent =
+    isFavorite({ ...channel, type: "tv" }) ? "♥" : "♡";
+
+  favButton.classList.toggle(
+    "saved",
+    favButton.textContent === "♥"
+  );
+
   favButton.setAttribute("aria-label", "Toggle favourite");
 
   favButton.addEventListener("click", () => {
-    const saved = toggleFavorite({ ...channel, type: "tv" });
+    const saved = toggleFavorite({
+      ...channel,
+      type: "tv"
+    });
+
     favButton.textContent = saved ? "♥" : "♡";
     favButton.classList.toggle("saved", saved);
+
     window.dispatchEvent(new Event("favorites-changed"));
   });
 
@@ -97,69 +165,26 @@ function createCard(channel) {
   return card;
 }
 
-function getShakaErrorMessage(error) {
-  const code = Number(error?.code);
-  const data = Array.isArray(error?.data) ? error.data : [];
-
-  if (code === 1001) {
-    const failedUrl =
-      data.find(value =>
-        typeof value === "string" &&
-        /^https?:\/\//i.test(value)
-      ) || "";
-
-    const httpStatus = data.find(value =>
-      typeof value === "number" && value >= 100 && value <= 599
-    );
-
-    const statusText = data.find(value =>
-      typeof value === "string" &&
-      value.length > 0 &&
-      value !== failedUrl &&
-      !/^https?:\/\//i.test(value)
-    );
-
-    let message = "Shaka Error 1001 — BAD_HTTP_STATUS.";
-
-    if (httpStatus) {
-      message += ` HTTP ${httpStatus}.`;
-    }
-
-    if (statusText) {
-      message += ` ${statusText}.`;
-    }
-
-    if (failedUrl) {
-      message += ` URL: ${failedUrl}`;
-    } else {
-      message += " The stream server returned an unsuccessful HTTP response.";
-    }
-
-    return message;
-  }
-
-  return `Playback failed: ${error?.message || "Unknown playback error"}`;
-}
-
 async function playChannel(channel) {
   nowPlaying.textContent = channel.name;
   status.textContent = "Connecting to channel...";
+
   placeholder.classList.add("hidden");
 
   try {
-    await playTV(video, channel.url);
-    status.textContent =
-      "Stream loaded. Press play if playback does not start automatically.";
+    const started = await playTV(video, channel.url);
+
+    if (started) {
+      status.textContent =
+        "Stream ready. Press play to start.";
+    }
   } catch (error) {
-    status.textContent = getShakaErrorMessage(error);
+    status.textContent =
+      `Playback failed: ${error?.message || "Unknown error."}`;
+
     placeholder.classList.remove("hidden");
 
-    console.error("Shaka playback error:", {
-      code: error?.code,
-      message: error?.message,
-      data: error?.data,
-      error
-    });
+    console.error("TV playback error:", error);
   }
 }
 
@@ -174,6 +199,7 @@ function renderChannels(list) {
   currentPage = Math.min(currentPage, totalPages);
 
   const start = (currentPage - 1) * PAGE_SIZE;
+
   const visibleChannels = filteredChannels.slice(
     start,
     start + PAGE_SIZE
@@ -191,7 +217,11 @@ function renderChannels(list) {
   document.getElementById("tvEmpty").hidden =
     filteredChannels.length > 0;
 
-  renderPagination(totalPages, start, visibleChannels.length);
+  renderPagination(
+    totalPages,
+    start,
+    visibleChannels.length
+  );
 }
 
 function renderPagination(totalPages, start, visibleCount) {
@@ -205,6 +235,7 @@ function renderPagination(totalPages, start, visibleCount) {
 
   const summary = document.createElement("span");
   summary.className = "pagination-summary";
+
   summary.textContent =
     `Showing ${start + 1}–${start + visibleCount} of ${filteredChannels.length}`;
 
@@ -221,13 +252,18 @@ function renderPagination(totalPages, start, visibleCount) {
     if (currentPage > 1) {
       currentPage--;
       renderChannels(filteredChannels);
-      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      grid.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
   });
 
   const pageLabel = document.createElement("span");
   pageLabel.className = "page-number";
-  pageLabel.textContent = `Page ${currentPage} of ${totalPages}`;
+  pageLabel.textContent =
+    `Page ${currentPage} of ${totalPages}`;
 
   const next = document.createElement("button");
   next.type = "button";
@@ -239,7 +275,11 @@ function renderPagination(totalPages, start, visibleCount) {
     if (currentPage < totalPages) {
       currentPage++;
       renderChannels(filteredChannels);
-      grid.scrollIntoView({ behavior: "smooth", block: "start" });
+
+      grid.scrollIntoView({
+        behavior: "smooth",
+        block: "start"
+      });
     }
   });
 
@@ -249,8 +289,13 @@ function renderPagination(totalPages, start, visibleCount) {
 
 function updateFilters() {
   const countrySelect = document.getElementById("tvCountry");
+
   const countries = [
-    ...new Set(channels.map(channel => channel.country).filter(Boolean))
+    ...new Set(
+      channels
+        .map(channel => channel.country)
+        .filter(Boolean)
+    )
   ].sort();
 
   countrySelect.replaceChildren(
@@ -269,7 +314,8 @@ function filterChannels() {
     .trim()
     .toLowerCase();
 
-  const country = document.getElementById("tvCountry").value;
+  const country =
+    document.getElementById("tvCountry").value;
 
   const filtered = channels.filter(channel => {
     const matchesText =
@@ -283,20 +329,27 @@ function filterChannels() {
   });
 
   currentPage = 1;
+
   renderChannels(filtered);
 }
 
 export async function initTV() {
+  bindPlayerEvents();
+
   status.textContent = "Loading default TV playlist...";
 
   try {
     channels = await loadPlaylist(DEFAULT_TV);
+
     updateFilters();
 
     currentPage = 1;
+
     renderChannels(channels);
 
-    status.textContent = `${channels.length} channels loaded.`;
+    status.textContent =
+      `${channels.length} channels loaded.`;
+
   } catch (error) {
     status.textContent =
       `Unable to load TV playlist: ${error.message}`;
@@ -323,5 +376,6 @@ export async function playFavoriteTV(channel) {
 
 export function searchTV(query) {
   document.getElementById("tvSearch").value = query;
+
   filterChannels();
 }
