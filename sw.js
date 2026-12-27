@@ -1,4 +1,4 @@
-const CACHE_NAME = "your-universe-v2";
+const CACHE_NAME = "your-universe-v3";
 
 const APP_FILES = [
   "./",
