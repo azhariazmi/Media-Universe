@@ -731,3 +731,78 @@ body.light-mode .empty-state {
     transition-duration: .01ms !important;
   }
 }
+
+
+/* ---------------------------------
+   CHANNEL PAGINATION
+--------------------------------- */
+
+.pagination {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  margin: 20px 0 12px;
+  padding: 14px;
+  border: 1px solid var(--border);
+  border-radius: 14px;
+  background: var(--surface);
+}
+
+.pagination-summary {
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.pagination-controls {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+}
+
+.page-btn {
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 10px 13px;
+  background: var(--surface-2);
+  color: var(--text);
+  font-size: 12px;
+  transition: .2s ease;
+}
+
+.page-btn:not(:disabled):active {
+  transform: scale(.96);
+}
+
+.page-btn:disabled {
+  opacity: .4;
+  cursor: not-allowed;
+}
+
+.page-number {
+  color: var(--accent-2);
+  font-size: 11px;
+  font-weight: 700;
+  white-space: nowrap;
+}
+
+@media (max-width: 420px) {
+  .pagination {
+    align-items: stretch;
+  }
+
+  .pagination-summary {
+    width: 100%;
+    text-align: center;
+  }
+
+  .pagination-controls {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .page-btn {
+    padding: 10px;
+  }
+}
