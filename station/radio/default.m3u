@@ -1,1 +1,43 @@
-example
+#EXTM3U
+#EXTINF:-1,988 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/988_FMAAC.aac
+#EXTINF:-1,Al-Husnaa FM
+https://stream-178.zeno.fm/pyc8kax6f2zuv
+#EXTINF:-1,Asyik FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/ASYIK_FMAAC.aac
+#EXTINF:-1,Bapakku FM
+https://servidor30-2.brlogic.com:7048/live?source=website
+#EXTINF:-1,Best 104 FM
+https://n06a-eu.rcs.revma.com/h34x4kgg9hhvv.m4a
+#EXTINF:-1,Dance Radio
+https://playerservices.streamtheworld.com/api/livestream-redirect/DANCEAAC.aac?dist=onlineradiobox
+#EXTINF:-1,Fly FM
+https://stream-eu-a.rcs.revma.com/q17aka9mtd3vv
+#EXTINF:-1,Hitz FM
+https://stream-eu-a.rcs.revma.com/488kt4sbv4uvv/8_opjg7wavx08u02/playlist.m3u8
+#EXTINF:-1,Hot FM
+https://stream.rcs.revma.com/drakdf8mtd3vv
+#EXTINF:-1,I Loved Techno
+https://streams.ilovemusic.de/iloveradio1.mp3
+#EXTINF:-1,Ibiza
+http://server3.radio-streams.net:8028/
+#EXTINF:-1,Ibiza TV
+https://str48.fluid.stream/RadioIbizaTV/livestream/playlist.m3u8
+#EXTINF:-1,Johor FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOHOR_FMAAC.m3u8
+#EXTINF:-1,Nasional FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/NASIONAL_FMAAC.aac
+#EXTINF:-1,RIA 897 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/RIA897FMAAC.aac?dist=liveonlineradio
+#EXTINF:-1,Selangor FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SELANGOR_FMAAC.aac
+#EXTINF:-1,Sinar FM
+https://n08a-eu.rcs.revma.com/azatk0tbv4uvv/8_1ksmof3jo7vso02/playlist.m3u8
+#EXTINF:-1,Suria FM
+https://22283.live.streamtheworld.com/SURIA_FMAAC.aac
+#EXTINF:-1,Technobase FM
+https://mp3.stream.tb-group.fm/tb.mp3
+#EXTINF:-1,Warna 94.2 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/WARNA942FMAAC_SC
+#EXTINF:-1,Zayan
+https://stream.rcs.revma.com/4p3nqmmbv4uvv/hls.m3u8
