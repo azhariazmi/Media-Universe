@@ -107,26 +107,47 @@ export async function playTV(video, url) {
     activeDash = dash;
     activeEngine = "DASH.js";
 
-    dash.on(
-      window.dashjs.MediaPlayer.events.ERROR,
-      event => {
-        if (activeDash !== dash) return;
+  
+dash.on(
+  window.dashjs.MediaPlayer.events.ERROR,
+  event => {
+    if (activeDash !== dash) return;
 
-        console.error("DASH.js error:", event);
+    console.error("FULL DASH ERROR:", event);
 
-        const detail = event?.error || event;
-        const message =
-          detail?.message ||
-          detail?.code ||
-          "DASH stream could not be loaded.";
+    const detail = event?.event || {};
+    const request = detail?.request || {};
 
-        emitPlayerError(
-          video,
-          `DASH.js error: ${message}`,
-          event
-        );
-      }
-    );
+    const errorType =
+      typeof event?.error === "string"
+        ? event.error
+        : event?.error?.message || "Unknown error";
+
+    const errorId =
+      detail?.id ||
+      event?.error?.code ||
+      "Unknown";
+
+    const httpStatus =
+      request?.status ||
+      detail?.status ||
+      "Unavailable";
+
+    const failedURL =
+      detail?.url ||
+      request?.url ||
+      streamURL;
+
+    const message =
+      `Type: ${errorType} | ` +
+      `ID: ${errorId} | ` +
+      `HTTP: ${httpStatus} | ` +
+      `URL: ${failedURL}`;
+
+    emitPlayerError(video, message, event);
+  }
+);
+,
 
     dash.initialize(video, streamURL, false);
 
