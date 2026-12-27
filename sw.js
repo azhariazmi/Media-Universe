@@ -1,5 +1,4 @@
-
-const CACHE_NAME = "your-universe-v1";
+const CACHE_NAME = "your-universe-v2";
 
 const APP_FILES = [
   "./",
@@ -16,59 +15,136 @@ const APP_FILES = [
   "./assets/images/logo.svg"
 ];
 
+/* ---------------------------------
+   INSTALL
+--------------------------------- */
+
 self.addEventListener("install", event => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then(cache => cache.addAll(APP_FILES))
+      .then(async cache => {
+        // Cache files individually so one missing file
+        // does not prevent the entire service worker installing.
+        await Promise.all(
+          APP_FILES.map(async file => {
+            try {
+              await cache.add(file);
+            } catch (error) {
+              console.warn("Unable to cache:", file, error);
+            }
+          })
+        );
+      })
       .then(() => self.skipWaiting())
   );
 });
 
+/* ---------------------------------
+   ACTIVATE
+--------------------------------- */
+
 self.addEventListener("activate", event => {
   event.waitUntil(
-    caches.keys().then(keys =>
-      Promise.all(
-        keys.filter(key => key !== CACHE_NAME)
-          .map(key => caches.delete(key))
-      )
-    ).then(() => self.clients.claim())
+    caches.keys()
+      .then(keys => {
+        return Promise.all(
+          keys
+            .filter(key => key !== CACHE_NAME)
+            .map(key => caches.delete(key))
+        );
+      })
+      .then(() => self.clients.claim())
   );
 });
+
+/* ---------------------------------
+   FETCH
+--------------------------------- */
 
 self.addEventListener("fetch", event => {
   const request = event.request;
   const url = new URL(request.url);
 
-  if (request.method !== "GET" || url.origin !== self.location.origin) {
+  // Only handle GET requests from this website.
+  if (
+    request.method !== "GET" ||
+    url.origin !== self.location.origin
+  ) {
     return;
   }
 
-  // Playlists: prefer the latest server copy.
+  // Do not cache live TV or radio stream URLs.
+  // Only handle the application's own files and playlists.
+
   if (url.pathname.endsWith(".m3u")) {
     event.respondWith(
-      fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
-        }
-        return response;
-      }).catch(() => caches.match(request))
+      fetch(request)
+        .then(response => {
+          if (response.ok) {
+            const copy = response.clone();
+
+            caches.open(CACHE_NAME)
+              .then(cache => cache.put(request, copy))
+              .catch(error => {
+                console.warn("Playlist cache failed:", error);
+              });
+          }
+
+          return response;
+        })
+        .catch(async () => {
+          const cached = await caches.match(request);
+
+          if (cached) return cached;
+
+          return new Response(
+            "Playlist is unavailable while offline.",
+            {
+              status: 503,
+              headers: {
+                "Content-Type": "text/plain"
+              }
+            }
+          );
+        })
     );
+
     return;
   }
 
-  // Application files: cache first.
+  // Application shell: cache first, then network.
   event.respondWith(
-    caches.match(request).then(cached => {
-      if (cached) return cached;
+    caches.match(request)
+      .then(cached => {
+        if (cached) return cached;
 
-      return fetch(request).then(response => {
-        if (response.ok) {
-          const copy = response.clone();
-          caches.open(CACHE_NAME).then(cache => cache.put(request, copy));
+        return fetch(request)
+          .then(response => {
+            if (response.ok) {
+              const copy = response.clone();
+
+              caches.open(CACHE_NAME)
+                .then(cache => cache.put(request, copy))
+                .catch(error => {
+                  console.warn("Asset cache failed:", error);
+                });
+            }
+
+            return response;
+          });
+      })
+      .catch(() => {
+        // Fallback for navigation requests while offline.
+        if (request.mode === "navigate") {
+          return caches.match("./index.html");
         }
-        return response;
-      });
-    })
+
+        return new Response("Resource unavailable.", {
+          status: 503,
+          headers: {
+            "Content-Type": "text/plain"
+          }
+        });
+      })
   );
 });
