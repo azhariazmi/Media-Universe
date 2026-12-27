@@ -1,0 +1,37 @@
+
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Purple orbital ring -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#7C3AED"
+        android:strokeWidth="4"
+        android:pathData="M54,20 A34,34 0,1 1,53.9 20" />
+
+    <!-- Cyan orbit -->
+    <path
+        android:fillColor="@android:color/transparent"
+        android:strokeColor="#22D3EE"
+        android:strokeWidth="2.5"
+        android:pathData="M20,54 C34,24 74,24 88,54 C74,84 34,84 20,54" />
+
+    <!-- Central star -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M54,35 L59,49 L73,54 L59,59 L54,73 L49,59 L35,54 L49,49 Z" />
+
+    <!-- Small orbiting stars -->
+    <path
+        android:fillColor="#22D3EE"
+        android:pathData="M26,30 L28,35 L33,37 L28,39 L26,44 L24,39 L19,37 L24,35 Z" />
+
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M82,69 L84,73 L88,75 L84,77 L82,81 L80,77 L76,75 L80,73 Z" />
+
+</vector>
