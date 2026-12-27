@@ -147,7 +147,6 @@ dash.on(
     emitPlayerError(video, message, event);
   }
 );
-,
 
     dash.initialize(video, streamURL, false);
 
