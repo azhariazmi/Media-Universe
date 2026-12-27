@@ -2,6 +2,7 @@
 let activeEngine = null;
 let activeHls = null;
 let activeDash = null;
+let playerRequestId = 0;
 
 const LIBRARIES = {
   dash: "https://cdn.jsdelivr.net/npm/dashjs@4.7.4/dist/dash.all.min.js",
@@ -9,6 +10,14 @@ const LIBRARIES = {
 };
 
 const loadedLibraries = {};
+
+function emitPlayerError(video, message, details = null) {
+  video.dispatchEvent(
+    new CustomEvent("stream-player-error", {
+      detail: { message, details }
+    })
+  );
+}
 
 function loadLibrary(name) {
   if (loadedLibraries[name]) {
@@ -21,7 +30,8 @@ function loadLibrary(name) {
     script.src = LIBRARIES[name];
     script.async = true;
 
-    script.onload = () => resolve();
+    script.onload = resolve;
+
     script.onerror = () => {
       delete loadedLibraries[name];
       reject(new Error(`${name} library could not be loaded.`));
@@ -34,6 +44,8 @@ function loadLibrary(name) {
 }
 
 function clearPreviousPlayer(video) {
+  playerRequestId++;
+
   if (activeHls) {
     activeHls.destroy();
     activeHls = null;
@@ -60,39 +72,75 @@ export async function initialiseTVPlayer(video) {
 }
 
 export async function playTV(video, url) {
-  if (!url) {
+  if (!url || !url.trim()) {
     throw new Error("Stream URL is missing.");
   }
 
   await initialiseTVPlayer(video);
+
   clearPreviousPlayer(video);
 
+  const requestId = playerRequestId;
   const streamURL = url.trim();
 
+  let pathname;
+
+  try {
+    pathname = new URL(streamURL, window.location.href)
+      .pathname.toLowerCase();
+  } catch {
+    pathname = streamURL.split("?")[0].toLowerCase();
+  }
+
   // MPEG-DASH
-  if (/\.mpd(?:$|\?)/i.test(streamURL)) {
+  if (pathname.endsWith(".mpd")) {
     await loadLibrary("dash");
+
+    if (requestId !== playerRequestId) return false;
 
     if (!window.dashjs) {
       throw new Error("DASH.js library is unavailable.");
     }
 
-    activeDash = window.dashjs.MediaPlayer().create();
+    const dash = window.dashjs.MediaPlayer().create();
 
-    activeDash.initialize(video, streamURL, false);
+    activeDash = dash;
+    activeEngine = "DASH.js";
 
-    activeEngine = "dash";
+    dash.on(
+      window.dashjs.MediaPlayer.events.ERROR,
+      event => {
+        if (activeDash !== dash) return;
+
+        console.error("DASH.js error:", event);
+
+        const detail = event?.error || event;
+        const message =
+          detail?.message ||
+          detail?.code ||
+          "DASH stream could not be loaded.";
+
+        emitPlayerError(
+          video,
+          `DASH.js error: ${message}`,
+          event
+        );
+      }
+    );
+
+    dash.initialize(video, streamURL, false);
 
     return true;
   }
 
   // HLS
-  if (/\.m3u8(?:$|\?)/i.test(streamURL)) {
+  if (pathname.endsWith(".m3u8")) {
 
-    // Native HLS support, commonly available in Safari.
+    // Native HLS support
     if (video.canPlayType("application/vnd.apple.mpegurl")) {
+      activeEngine = "Native HLS";
+
       video.src = streamURL;
-      activeEngine = "native-hls";
       video.load();
 
       return true;
@@ -100,43 +148,59 @@ export async function playTV(video, url) {
 
     await loadLibrary("hls");
 
+    if (requestId !== playerRequestId) return false;
+
     if (!window.Hls || !window.Hls.isSupported()) {
       throw new Error(
-        "This browser cannot play HLS streams."
+        "This browser does not support HLS playback."
       );
     }
 
-    activeHls = new window.Hls({
+    const hls = new window.Hls({
       enableWorker: true,
       lowLatencyMode: true
     });
 
-    activeHls.attachMedia(video);
+    activeHls = hls;
+    activeEngine = "HLS.js";
 
-    activeHls.on(window.Hls.Events.MEDIA_ATTACHED, () => {
-      activeHls.loadSource(streamURL);
-    });
-
-    activeHls.on(window.Hls.Events.ERROR, (event, data) => {
-      if (data.fatal) {
-        console.error("HLS fatal error:", data);
-
-        const message =
-          data.type === window.Hls.ErrorTypes.NETWORK_ERROR
-            ? "HLS network error. The stream server may be blocking access."
-            : data.type === window.Hls.ErrorTypes.MEDIA_ERROR
-              ? "HLS media or codec error."
-              : "HLS playback failed.";
-
-        video.dispatchEvent(
-          new CustomEvent("stream-player-error", {
-            detail: { message, data }
-          })
-        );
+    hls.on(
+      window.Hls.Events.MEDIA_ATTACHED,
+      () => {
+        if (activeHls === hls) {
+          hls.loadSource(streamURL);
+        }
       }
-    });
+    );
 
-    activeEngine = "hls";
+    hls.on(
+      window.Hls.Events.ERROR,
+      (event, data) => {
+        if (!data.fatal || activeHls !== hls) {
+          return;
+        }
+
+        console.error("HLS.js fatal error:", data);
+
+        let message = "HLS playback failed.";
+
+        if (
+          data.type === window.Hls.ErrorTypes.NETWORK_ERROR
+        ) {
+          message =
+            "HLS network error. The stream server may be blocking access.";
+        } else if (
+          data.type === window.Hls.ErrorTypes.MEDIA_ERROR
+        ) {
+          message =
+            "HLS media or codec error.";
+        }
+
+        emitPlayerError(video, message, data);
+      }
+    );
+
+    hls.attachMedia(video);
 
     return true;
   }
