@@ -1,14 +1,30 @@
 
 import { loadPlaylist } from "./playlist.js";
-import { initTV, getTVChannels, playFavoriteTV, searchTV } from "./tv.js";
-import { initRadio, getRadioStations, playFavoriteRadio, searchRadio } from "./radio.js";
-import { getFavorites, isFavorite, toggleFavorite } from "./favorites.js";
+import {
+  initTV,
+  playFavoriteTV,
+  searchTV
+} from "./tv.js";
+import {
+  initRadio,
+  playFavoriteRadio,
+  searchRadio
+} from "./radio.js";
+import {
+  getFavorites,
+  isFavorite,
+  toggleFavorite
+} from "./favorites.js";
 
 let tvLoaded = false;
 let radioLoaded = false;
+let iptvLoaded = false;
+let iptvLoading = false;
 let iptvChannels = [];
 
 const pages = ["tv", "radio", "explore", "favorites"];
+
+const getElement = id => document.getElementById(id);
 
 function showPage(page) {
   if (!pages.includes(page)) return;
@@ -18,29 +34,73 @@ function showPage(page) {
   });
 
   document.querySelectorAll(".page").forEach(section => {
-    section.classList.toggle("active", section.id === `page-${page}`);
+    section.classList.toggle(
+      "active",
+      section.id === `page-${page}`
+    );
   });
 
-  if (page === "tv" && !tvLoaded) {
-    tvLoaded = true;
-    initTV();
+  if (page === "tv") {
+    ensureTV();
   }
 
-  if (page === "radio" && !radioLoaded) {
-    radioLoaded = true;
-    initRadio();
+  if (page === "radio") {
+    ensureRadio();
+  }
+
+  if (page === "explore" && !iptvLoaded) {
+    loadIPTV();
   }
 
   if (page === "favorites") {
     renderFavorites();
   }
 
-  window.scrollTo({ top: 0, behavior: "smooth" });
+  window.scrollTo({
+    top: 0,
+    behavior: "smooth"
+  });
 }
 
 document.querySelectorAll(".nav-item").forEach(button => {
-  button.addEventListener("click", () => showPage(button.dataset.page));
+  button.addEventListener("click", () => {
+    showPage(button.dataset.page);
+  });
 });
+
+/* ---------------------------------
+   TV AND RADIO INITIALIZATION
+--------------------------------- */
+
+async function ensureTV() {
+  if (tvLoaded) return;
+
+  tvLoaded = true;
+
+  try {
+    await initTV();
+  } catch (error) {
+    tvLoaded = false;
+    console.error("TV initialization failed:", error);
+  }
+}
+
+async function ensureRadio() {
+  if (radioLoaded) return;
+
+  radioLoaded = true;
+
+  try {
+    await initRadio();
+  } catch (error) {
+    radioLoaded = false;
+    console.error("Radio initialization failed:", error);
+  }
+}
+
+/* ---------------------------------
+   FAVOURITES
+--------------------------------- */
 
 function makeFavoriteCard(item) {
   const card = document.createElement("article");
@@ -57,10 +117,11 @@ function makeFavoriteCard(item) {
   title.className = "card-title";
 
   const name = document.createElement("strong");
-  name.textContent = item.name;
+  name.textContent = item.name || "Unknown channel";
 
   const type = document.createElement("span");
-  type.textContent = item.type === "radio" ? "Radio station" : "TV channel";
+  type.textContent =
+    item.type === "radio" ? "Radio station" : "TV channel";
 
   title.append(name, type);
   main.append(logo, title);
@@ -70,7 +131,8 @@ function makeFavoriteCard(item) {
 
   const play = document.createElement("button");
   play.className = "card-play";
-  play.textContent = item.type === "radio" ? "▶ Listen" : "▶ Watch";
+  play.textContent =
+    item.type === "radio" ? "▶ Listen" : "▶ Watch";
 
   play.addEventListener("click", async () => {
     if (item.type === "radio") {
@@ -101,60 +163,91 @@ function makeFavoriteCard(item) {
 }
 
 function renderFavorites() {
-  const grid = document.getElementById("favoritesGrid");
-  const empty = document.getElementById("favoritesEmpty");
+  const grid = getElement("favoritesGrid");
+  const empty = getElement("favoritesEmpty");
+
+  if (!grid || !empty) return;
+
   const items = getFavorites();
 
   grid.replaceChildren();
-  items.forEach(item => grid.appendChild(makeFavoriteCard(item)));
+
+  items.forEach(item => {
+    grid.appendChild(makeFavoriteCard(item));
+  });
 
   empty.hidden = items.length > 0;
 }
 
-async function ensureTV() {
-  if (!tvLoaded) {
-    tvLoaded = true;
-    await initTV();
-  }
-}
-
-async function ensureRadio() {
-  if (!radioLoaded) {
-    radioLoaded = true;
-    await initRadio();
-  }
-}
+/* ---------------------------------
+   EXPLORE IPTV
+--------------------------------- */
 
 async function loadIPTV() {
-  const source = document.getElementById("iptvSource").value;
-  const status = document.getElementById("iptvStatus");
-  const grid = document.getElementById("iptvGrid");
+  const source = getElement("iptvSource");
+  const status = getElement("iptvStatus");
+  const grid = getElement("iptvGrid");
+  const empty = getElement("iptvEmpty");
+
+  if (!source || !status || !grid || !empty) {
+    console.error("Explore IPTV elements are missing from index.html.");
+    return;
+  }
+
+  if (iptvLoading) return;
+
+  iptvLoading = true;
+  iptvLoaded = false;
 
   grid.replaceChildren();
-  document.getElementById("iptvEmpty").hidden = true;
+  empty.hidden = true;
   status.textContent = "Loading IPTV directory...";
 
   try {
-    iptvChannels = await loadPlaylist(source);
+    const channels = await loadPlaylist(source.value);
+
+    iptvChannels = Array.isArray(channels) ? channels : [];
+
     renderIPTV(iptvChannels);
-    status.textContent = `${iptvChannels.length} entries loaded.`;
+
+    status.textContent =
+      `${iptvChannels.length} entries loaded.`;
+
+    iptvLoaded = true;
   } catch (error) {
     iptvChannels = [];
+
     status.textContent =
-      `Unable to load IPTV playlist. The source may block browser requests (CORS). ${error.message}`;
-    document.getElementById("iptvEmpty").hidden = false;
+      "Unable to load IPTV playlist. The source may be offline or may block browser requests (CORS).";
+
+    empty.hidden = false;
+
+    console.error("IPTV loading failed:", error);
+  } finally {
+    iptvLoading = false;
   }
 }
 
 function renderIPTV(list) {
-  const grid = document.getElementById("iptvGrid");
-  const query = document.getElementById("iptvSearch").value.toLowerCase();
+  const grid = getElement("iptvGrid");
+  const empty = getElement("iptvEmpty");
+  const search = getElement("iptvSearch");
 
-  const filtered = list.filter(channel =>
-    channel.name.toLowerCase().includes(query) ||
-    (channel.group || "").toLowerCase().includes(query) ||
-    (channel.country || "").toLowerCase().includes(query)
-  );
+  if (!grid || !empty) return;
+
+  const query = (search?.value || "").trim().toLowerCase();
+
+  const filtered = list.filter(channel => {
+    const name = (channel.name || "").toLowerCase();
+    const group = (channel.group || "").toLowerCase();
+    const country = (channel.country || "").toLowerCase();
+
+    return (
+      name.includes(query) ||
+      group.includes(query) ||
+      country.includes(query)
+    );
+  });
 
   grid.replaceChildren();
 
@@ -171,12 +264,16 @@ function renderIPTV(list) {
 
     if (channel.logo) {
       const img = document.createElement("img");
+
       img.src = channel.logo;
       img.alt = "";
       img.loading = "lazy";
+
       img.onerror = () => {
+        img.remove();
         logo.textContent = "🌐";
       };
+
       logo.replaceChildren(img);
     }
 
@@ -184,10 +281,11 @@ function renderIPTV(list) {
     title.className = "card-title";
 
     const name = document.createElement("strong");
-    name.textContent = channel.name;
+    name.textContent = channel.name || "Unknown channel";
 
     const group = document.createElement("span");
-    group.textContent = channel.group || channel.country || "IPTV channel";
+    group.textContent =
+      channel.group || channel.country || "IPTV channel";
 
     title.append(name, group);
     main.append(logo, title);
@@ -199,76 +297,167 @@ function renderIPTV(list) {
     play.className = "card-play";
     play.textContent = "▶ Watch";
 
-    play.addEventListener("click", () => {
+    play.addEventListener("click", async () => {
       showPage("tv");
-      ensureTV().then(() => playFavoriteTV(channel));
+      await ensureTV();
+      playFavoriteTV(channel);
     });
+
+    const favoriteItem = {
+      ...channel,
+      type: "tv"
+    };
 
     const favorite = document.createElement("button");
     favorite.className = "favorite-btn";
-    favorite.textContent = isFavorite({ ...channel, type: "tv" }) ? "♥" : "♡";
+    favorite.textContent = isFavorite(favoriteItem) ? "♥" : "♡";
+    favorite.classList.toggle(
+      "saved",
+      isFavorite(favoriteItem)
+    );
+    favorite.setAttribute("aria-label", "Toggle favourite");
 
     favorite.addEventListener("click", () => {
-      const saved = toggleFavorite({ ...channel, type: "tv" });
+      const saved = toggleFavorite(favoriteItem);
+
       favorite.textContent = saved ? "♥" : "♡";
       favorite.classList.toggle("saved", saved);
+
       window.dispatchEvent(new Event("favorites-changed"));
     });
 
     actions.append(play, favorite);
     card.append(main, actions);
+
     grid.appendChild(card);
   });
 
-  document.getElementById("iptvEmpty").hidden = filtered.length > 0;
+  empty.hidden = filtered.length > 0;
 }
 
-document.getElementById("iptvSource").addEventListener("change", loadIPTV);
+/* IPTV source selector */
 
-document.getElementById("iptvSearch").addEventListener("input", () => {
+getElement("iptvSource")?.addEventListener("change", () => {
+  loadIPTV();
+});
+
+/* IPTV search */
+
+getElement("iptvSearch")?.addEventListener("input", () => {
   renderIPTV(iptvChannels);
 });
 
-document.getElementById("searchToggle").addEventListener("click", () => {
-  const panel = document.getElementById("searchPanel");
+/* ---------------------------------
+   GLOBAL SEARCH
+--------------------------------- */
+
+getElement("searchToggle")?.addEventListener("click", () => {
+  const panel = getElement("searchPanel");
+
+  if (!panel) return;
+
   panel.hidden = !panel.hidden;
 
   if (!panel.hidden) {
-    document.getElementById("globalSearch").focus();
+    getElement("globalSearch")?.focus();
   }
 });
 
-document.getElementById("globalSearch").addEventListener("input", event => {
+getElement("globalSearch")?.addEventListener("input", async event => {
   const query = event.target.value;
 
-  if (document.getElementById("page-tv").classList.contains("active")) {
+  const tvPage = getElement("page-tv");
+  const radioPage = getElement("page-radio");
+  const explorePage = getElement("page-explore");
+
+  if (tvPage?.classList.contains("active")) {
+    await ensureTV();
     searchTV(query);
-  } else if (document.getElementById("page-radio").classList.contains("active")) {
+    return;
+  }
+
+  if (radioPage?.classList.contains("active")) {
+    await ensureRadio();
     searchRadio(query);
-  } else {
-    showPage("tv");
-    ensureTV().then(() => searchTV(query));
+    return;
+  }
+
+  if (explorePage?.classList.contains("active")) {
+    const exploreSearch = getElement("iptvSearch");
+
+    if (exploreSearch) {
+      exploreSearch.value = query;
+      renderIPTV(iptvChannels);
+    }
+
+    return;
+  }
+
+  showPage("tv");
+  await ensureTV();
+  searchTV(query);
+});
+
+/* ---------------------------------
+   THEME
+--------------------------------- */
+
+getElement("themeToggle")?.addEventListener("click", () => {
+  document.body.classList.toggle("light-mode");
+
+  const isLight = document.body.classList.contains("light-mode");
+
+  try {
+    localStorage.setItem(
+      "your-universe-theme",
+      isLight ? "light" : "dark"
+    );
+  } catch (error) {
+    console.warn("Unable to save theme preference:", error);
   }
 });
 
-document.getElementById("themeToggle").addEventListener("click", () => {
-  document.body.classList.toggle("light-mode");
-});
+/* Restore saved theme */
+
+try {
+  const savedTheme = localStorage.getItem("your-universe-theme");
+
+  if (savedTheme === "light") {
+    document.body.classList.add("light-mode");
+  }
+} catch (error) {
+  console.warn("Unable to restore theme preference:", error);
+}
+
+/* ---------------------------------
+   FAVOURITES EVENTS
+--------------------------------- */
 
 window.addEventListener("favorites-changed", () => {
-  if (document.getElementById("page-favorites").classList.contains("active")) {
+  if (getElement("page-favorites")?.classList.contains("active")) {
     renderFavorites();
   }
 });
 
-// Load TV automatically when the application opens.
+/* ---------------------------------
+   APPLICATION START
+--------------------------------- */
+
+// Open TV automatically when the application starts.
 showPage("tv");
 
-// Register service worker for basic PWA support.
+/* ---------------------------------
+   SERVICE WORKER
+--------------------------------- */
+
 if ("serviceWorker" in navigator && location.protocol.startsWith("http")) {
   window.addEventListener("load", () => {
-    navigator.serviceWorker.register("./sw.js").catch(error => {
-      console.warn("Service worker registration failed:", error);
-    });
+    navigator.serviceWorker.register("./sw.js")
+      .catch(error => {
+        console.warn(
+          "Service worker registration failed:",
+          error
+        );
+      });
   });
 }
