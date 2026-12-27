@@ -12,12 +12,70 @@
   <link rel="icon" href="favicon.svg" type="image/svg+xml">
   <link rel="manifest" href="manifest.json">
   <link rel="stylesheet" href="assets/css/style.css">
-
-  
 </head>
 
 <body>
   <div class="app-shell">
+
+    <!-- YOUR UNIVERSE ANDROID DOWNLOAD BANNER -->
+    <section
+      aria-label="Download Your Universe Android app"
+      style="
+        margin: 16px;
+        padding: 18px;
+        border-radius: 18px;
+        background: linear-gradient(135deg, #171044, #29206d, #073c54);
+        border: 1px solid rgba(125, 211, 252, .35);
+        color: #ffffff;
+        display: flex;
+        align-items: center;
+        gap: 15px;
+        box-shadow: 0 8px 28px rgba(0, 0, 0, .3);
+      "
+    >
+      <img
+        src="assets/images/logo.svg"
+        alt="Your Universe logo"
+        style="
+          width: 64px;
+          height: 64px;
+          object-fit: contain;
+          flex-shrink: 0;
+        "
+      >
+
+      <div style="flex: 1; min-width: 0;">
+        <div style="font-size: 17px; font-weight: 800;">
+          Get Your Universe App 🚀
+        </div>
+
+        <p style="
+          font-size: 13px;
+          line-height: 1.5;
+          margin: 6px 0 12px;
+          opacity: .85;
+        ">
+          Enjoy live TV, internet radio and IPTV on your Android device.
+        </p>
+
+        <a
+          href="https://github.com/azhariazmi/Media-Universe/releases/latest/download/media.apk"
+          style="
+            display: inline-block;
+            padding: 9px 17px;
+            border-radius: 30px;
+            background: #ffffff;
+            color: #171044;
+            font-size: 13px;
+            font-weight: 800;
+            text-decoration: none;
+          "
+        >
+          ⬇ Download APK
+        </a>
+      </div>
+    </section>
+    <!-- END ANDROID DOWNLOAD BANNER -->
 
     <header class="topbar">
       <a href="#" class="brand" aria-label="Your Universe home">
@@ -150,8 +208,11 @@
         </div>
 
         <div class="explore-actions">
-          <a href="https://github.com/iptv-org/iptv/blob/master/docs/en/playlists.md"
-             target="_blank" rel="noopener">IPTV-org playlist documentation ↗</a>
+          <a
+            href="https://github.com/iptv-org/iptv/blob/master/docs/en/playlists.md"
+            target="_blank"
+            rel="noopener"
+          >IPTV-org playlist documentation ↗</a>
         </div>
 
         <div class="channel-grid" id="iptvGrid"></div>
