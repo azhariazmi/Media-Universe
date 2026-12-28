@@ -1,1 +1,389 @@
-hh
+#EXTM3U x-tvg-url="https://raw.githubusercontent.com/astalavestabebeyh/astala/refs/heads/main/astro_epg.xml" billed-msg="1 ID 1 DEVICE ONLEHH ORIGINAL TVTECHSTORE"
+#EXTINF:-1 tvg-id="TV2.my" tvg-name="TV2" group-title="Malaysia",TV2
+https://d25tgymtnqzu8s.cloudfront.net/smil:tv2/manifest.mpd
+#EXTINF:-1,988 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/988_FMAAC.aac
+#EXTINF:-1,Al-Husnaa FM
+https://stream-178.zeno.fm/pyc8kax6f2zuv
+#EXTINF:-1,Asyik FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/ASYIK_FMAAC.aac
+#EXTINF:-1,Bapakku FM
+https://servidor30-2.brlogic.com:7048/live?source=website
+#EXTINF:-1,Best 104 FM
+https://n06a-eu.rcs.revma.com/h34x4kgg9hhvv.m4a
+#EXTINF:-1,Dance Radio
+https://playerservices.streamtheworld.com/api/livestream-redirect/DANCEAAC.aac?dist=onlineradiobox
+#EXTINF:-1,Fly FM
+https://stream-eu-a.rcs.revma.com/q17aka9mtd3vv
+#EXTINF:-1,Hitz FM
+https://stream-eu-a.rcs.revma.com/488kt4sbv4uvv/8_opjg7wavx08u02/playlist.m3u8
+#EXTINF:-1,Hot FM
+https://stream.rcs.revma.com/drakdf8mtd3vv
+#EXTINF:-1,I Loved Techno
+https://streams.ilovemusic.de/iloveradio1.mp3
+#EXTINF:-1,Ibiza
+http://server3.radio-streams.net:8028/
+#EXTINF:-1,Ibiza TV
+https://str48.fluid.stream/RadioIbizaTV/livestream/playlist.m3u8
+#EXTINF:-1,Johor FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOHOR_FMAAC.m3u8
+#EXTINF:-1,Nasional FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/NASIONAL_FMAAC.aac
+#EXTINF:-1,RIA 897 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/RIA897FMAAC.aac?dist=liveonlineradio
+#EXTINF:-1,Selangor FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SELANGOR_FMAAC.aac
+#EXTINF:-1,Sinar FM
+https://n08a-eu.rcs.revma.com/azatk0tbv4uvv/8_1ksmof3jo7vso02/playlist.m3u8
+#EXTINF:-1,Suria FM
+https://22283.live.streamtheworld.com/SURIA_FMAAC.aac
+#EXTINF:-1,Technobase FM
+https://mp3.stream.tb-group.fm/tb.mp3
+#EXTINF:-1,Warna 94.2 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/WARNA942FMAAC_SC
+#EXTINF:-1,Zayan
+https://stream.rcs.revma.com/4p3nqmmbv4uvv/hls.m3u8
+#EXTINF:-1,801 Arena HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2604/default_ott.mpd
+#EXTINF:-1,802 Arena 2 HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5057/default_ott.mpd?PID=&PAID=5057&deviceIdType=%5BdevIdType%5D&deviceId=71be0d5043f7a2ab1b1b26b5de0c05a5&appId=astrogo.astro.com.my&appName=%5BappName%5D&devModel=%5BdevModel%5D&playerWidth=%5BplayerWidth%5D&playerHeight=%5BplayerHeight%5D&sessionId=abr-linear-2e476fb6-c0c3-462e-836e-0c2f1887d3dd&optin=true&hhid=126ed83851cdc77d641fbbdda3c97d0e&kvp=genre%7EHD%2CSPORTS%2CALL&daiEnabled=true
+#EXTINF:-1,816 Badminton 2 HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5172/default_primary.mpd
+#EXTINF:-1,813 Premier League 3 HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5108/default_ott.mpd
+#EXTINF:-1,818 Premier League 4 HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5111/default_ott.mpd
+#EXTINF:-1,819 Premier League 5 HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5113/default_ott.mpd
+#EXTINF:-1,814 Football HD
+https://linearjitp-playback.astro.com.my/dash-wv/dashiso/2506/default_primary.mpd
+#EXTINF:-1,817 Sports Plus HD
+https://linearjitp-playback.astro.com.my/dash-wv/dashiso/5171/default_ott.mpd
+#EXTINF:-1,833 Premier Sports
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2601/default_ott.mpd
+#EXTINF:-1,831 GOLF
+https://linearjitp-playback.astro.com.my/dash-wv/linear/1003/default_ott.mpd
+#EXTINF:-1,Canal Showsport
+https://livestream.lumpentv.com.ar/hls/lumpen.m3u8
+#EXTINF:-1,HTSpor TV
+https://ciner.daioncdn.net/ht-spor/ht-spor.m3u8?app=web
+#EXTINF:-1,EUROSPORT 1
+https://dash2.antik.sk/stream/nvidia_eurosport1/playlist_cenc.mpd
+#EXTINF:-1,EUROSPORT 2
+https://dash2.antik.sk/stream/nvidia_eurosport2/playlist_cenc.mpd
+#EXTINF:-1,beIN SPORTS 3
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2705/default_primary.mpd
+#EXTINF:-1,Barça TV
+https://amg17560-fcb-amg17560c1-rakuten-uk-4891.playouts.now.amagi.tv/playlist/amg17560-fcbarcelona-topbarcaenglish-rakutenuk/playlist.m3u8
+#EXTINF:-1,Real Madrid TV
+https://rmtv.akamaized.net/hls/live/2043153/rmtv-es-web/master.m3u8?hdnea=exp=1653452799~acl=/*~hmac=6fa983776826e1224ab4c19996ce92f00a1ad234617b07fd8a398160d72c19e0
+#EXTINF:-1,FIFA World Cup (DSports 1)
+https://otte.cache.aiv-cdn.net/bom-nitro/live/clients/dash/enc/x0srg3jjpz/out/v1/f779c49314394d61886d63f58d9d52e4/cenc.mpd
+#EXTINF:-1,FIFA World Cup (DSports 2)
+https://otte.live.fly.ww.aiv-cdn.net/gru-nitro/live/clients/dash-sd/enc/hufm7lgnhx/out/v1/5045630288d44123ba85427b2c36f29f/cenc-sd.mpd
+#EXTINF:-1,309 Celestial Classic Movies HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/506/default_ott.mpd
+#EXTINF:-1,398 NHK World Premium HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5018/default_ott.mpd
+#EXTINF:-1,401 HITS Movies HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2305/default_ott.mpd
+#EXTINF:-1,413 Showcase Movies
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5054/default_ott.mpd
+#EXTINF:-1,412 FAM Time
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5186/default_primary.mpd
+#EXTINF:-1,411 Showtime
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5145/default_primary.mpd
+#EXTINF:-1,Ava Series
+https://avaserieshls.wns.live/hls/stream.m3u8
+#EXTINF:-1,Ava Family
+https://familyhls.avatv.live/hls/stream.m3u8
+#EXTINF:-1,Grand Cinema
+https://gcinemahls.wns.live/hls/stream.m3u8
+#EXTINF:-1,701 AXN
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2303/default_ott.mpd
+#EXTINF:-1,Crime & Investigation HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2111/default_ott.mpd
+#EXTINF:-1,HITS Now
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5110/default_ott.mpd
+#EXTINF:-1,414 Rock Action
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5143/default_primary.mpd
+#EXTINF:-1,415 Rock Xstream
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5144/default_primary.mpd
+#EXTINF:-1,tvN MOVIES
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2406/default_ott.mpd
+#EXTINF:-1,70s Cinema
+https://jmp2.uk/plu-5f4d878d3d19b30007d2e782.m3u8
+#EXTINF:-1,80s Rewind
+https://jmp2.uk/plu-5ca525b650be2571e3943c63.m3u8
+#EXTINF:-1,90s Throwback
+https://jmp2.uk/plu-5f4d86f519358a00072b978e.m3u8
+#EXTINF:-1,50 Cent Action (720p)
+https://jmp2.uk/plu-68487fb3f212bedacf5a53e3.m3u8
+#EXTINF:-1,4ever Cinema (1080p)
+https://iptv.prosto.tv/ch42/index.m3u8
+#EXTINF:-1,Adrenalina Pura TV
+https://jmp2.uk/plu-61b790b985706b00072cb797.m3u8
+#EXTINF:-1,Adrenalina Pura TV (720p)
+https://jmp2.uk/plu-61b793ccf571b80007b7a610.m3u8
+#EXTINF:-1,BET Cinema
+https://jmp2.uk/plu-58af4c093a41ca9d4ecabe96.m3u8
+#EXTINF:-1,BET Comedy Movies
+https://jmp2.uk/plu-68c32d88f56983aba40052bd.m3u8
+#EXTINF:-1,BET Visionaries
+https://jmp2.uk/plu-663946c1b18d700008d9c168.m3u8
+#EXTINF:-1,Ciné 666 by Pluto TV
+https://jmp2.uk/plu-6823648580b2665220d9e69a.m3u8
+#EXTINF:-1,Ciné Action by Pluto TV
+https://jmp2.uk/plu-5f8ed1ff5c39700007e2204a.m3u8
+#EXTINF:-1,Ciné by Pluto TV
+https://jmp2.uk/plu-5f8ed0f17564a300082b676a.m3u8
+#EXTINF:-1,Ciné d'Asie by Pluto TV
+https://jmp2.uk/plu-62f3e2d000418d00070f7dbc.m3u8
+#EXTINF:-1,Ciné Romance by Pluto TV
+https://jmp2.uk/plu-60812fc8539963000707d1e1.m3u8
+#EXTINF:-1,Ciné Western by Pluto TV
+https://jmp2.uk/plu-65cca3e2ec452d0008af3a65.m3u8
+#EXTINF:-1,Ciné Rétro by Pluto TV
+https://jmp2.uk/plu-5f8ed168f72fcd0007e56269.m3u8
+#EXTINF:-1,Ciné Thrillers by Pluto TV
+https://jmp2.uk/plu-60c3472a51a2050008dad272.m3u8
+#EXTINF:-1,Cosmos Tv
+https://canaletaplus.com:3922/live/cosmoslive.m3u8
+#EXTINF:-1,EBS Cinema (720p)
+https://rpn.bozztv.com/ebstv/ebscinema/index.m3u8
+#EXTINF:-1,Gravitas Movies (1080p)
+https://d6dg3ebeih71x.cloudfront.net/Gravitas_Movies.m3u8
+#EXTINF:-1,Grjngo Western Movies (720p)
+https://amogonetworx-grjngo-3-dk.samsung.wurl.tv/playlist.m3u8
+#EXTINF:-1,5 minut tishiny (1080p)
+https://cdn-dvr.ntv.ru/5_minut_tishiny/index.m3u8
+#EXTINF:-1,Mr.Bean Classic
+https://amg00627-amg00627c40-rakuten-uk-5725.playouts.now.amagi.tv/playlist/amg00627-banijayfast-mrbeanpopupcc-rakutenuk/playlist.m3u8
+#EXTINF:-1,HITS
+http://linearjitp-playback.astro.com.my/dash-wv/linear/606/default_primary.mpd
+#EXTINF:-1,709 Asian Food Network
+https://linearjitp-playback.astro.com.my/dash-wv/linear/500/default_ott.mpd
+#EXTINF:-1,703 LIFETIME
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5052/default_ott.mpd
+#EXTINF:-1,550 Love Nature
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5096/default_ott.mpd
+#EXTINF:-1,552 DISCOVERY CHANNEL
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2510/default_ott.mpd
+#EXTINF:-1,553 Discovery Asia
+https://linearjitp-playback.astro.com.my/dash-wv/linear/501/default_ott.mpd
+#EXTINF:-1,555 HISTORY
+http://linearjitp-playback.astro.com.my/dash-wv/linear/604/default_ott.mpd
+#EXTINF:-1,554 BBC Earth (MY)
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5051/default_ott.mpd
+#EXTINF:-1,715 HGTV
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2502/default_ott.mpd
+#EXTINF:-1,707 TLC
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2709/default_ott.mpd
+#EXTINF:-1,551 Global Trekker
+http://202.80.222.20/cdn/iptv/Tvod/001/channel2000132/1024.m3u8
+#EXTINF:-1,TRAVELXP
+https://travelxp-travelxp-1-eu.rakuten.wurl.tv/playlist.m3u8
+#EXTINF:-1,501 Awani
+http://linearjitp-playback.astro.com.my/dash-wv/linear/5025/default_ott.mpd
+#EXTINF:-1,502 Bernama
+http://linearjitp-playback.astro.com.my/dash-wv/linear/1114/default_ott.mpd
+#EXTINF:-1,503 CGTN
+http://linearjitp-playback.astro.com.my/dash-wv/linear/5019/default_ott.mpd
+#EXTINF:-1,511 CNN
+http://linearjitp-playback.astro.com.my/dash-wv/linear/2503/default_ott.mpd
+#EXTINF:-1,512 BBC News
+https://linearjitp-playback.astro.com.my/dash-wv/linear/1008/default_ott.mpd
+#EXTINF:-1,513 Al Jazeera
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2110/default_ott.mpd
+#EXTINF:-1,517 Bloomberg
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5020/default_ott.mpd
+#EXTINF:-1,515 CNA
+https://linearjitp-playback.astro.com.my/dash-wv/linear/605/default_ott.mpd
+#EXTINF:-1,516 CNBC Asia
+http://linearjitp-playback.astro.com.my/dash-wv/linear/900/default_ott.mpd
+#EXTINF:-1,521 DW
+https://linearjitp-playback.astro.com.my/dash-wv/linear/9984/default_ott.mpd
+#EXTINF:-1,522 FRANCE24
+https://linearjitp-playback.astro.com.my/dash-wv/linear/9985/default_ott.mpd
+#EXTINF:-1,DW English CH521
+https://linearjitp-playback.astro.com.my/dash-wv/linear/9984/default_ott.mpd?token=34892mndsf3h.mpd
+#EXTINF:-1,395 tvN
+https://linearjitp-playback.astro.com.my/dash-wv/linear/1001/default_ott.mpd
+#EXTINF:-1,KBS World
+http://linearjitp-playback.astro.com.my/dash-wv/linear/2306/default_ott.mpd
+#EXTINF:-1,396 K-Plus HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/9983/default_ott.mpd
+#EXTINF:-1,202 Vinmeen HD
+https://linearjitp-playback.astro.com.my/dash-wv/dashiso/2105/default_ott.mpd
+#EXTINF:-1,241 Thangathirai HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2109/default_ott.mpd
+#EXTINF:-1,203 Vellithirai
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5073/default_ott.mpd
+#EXTINF:-1,223 Zee Tamil HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2311/default_ott.mpd
+#EXTINF:-1,116 Colors Hindi
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2611/default_ott.mpd
+#EXTINF:-1,Makkal TV
+https://5k8q87azdy4v-hls-live.wmncdn.net/MAKKAL/271ddf829afeece44d8732757fba1a66.sdp/chunks.m3u8
+#EXTINF:-1,Siripoli TV
+https://segment.yuppcdn.net/240122/siripoli/playlist.m3u8
+#EXTINF:-1,isaiaruvi
+https://segment.yuppcdn.net/140622/isaiaruvi/playlist.m3u8
+#EXTINF:-1,221 Star Vijay
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2707/default_ott.mpd
+#EXTINF:-1,212 Sun Music HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5011/default_ott.mpd
+#EXTINF:-1,222 Colors Tamil
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2101/default_ott.mpd
+#EXTINF:-1,211 Sun TV
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2310/default_ott.mpd
+#EXTINF:-1,251 Zee Cinema HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5106/default_primary.mpd
+#EXTINF:-1,216 KTV
+http://linearjitp-playback.astro.com.my/dash-wv/linear/5088/default_ott.mpd
+#EXTINF:-1,Kalainger TV
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/kalaignar_nim_https/240122/kalaignartv/playlist.m3u8
+#EXTINF:-1,News 7 Tamil
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/news7_nim_https/240122/news7/playlist.m3u8
+#EXTINF:-1,Puthiyathalaimurai
+https://yuppmedtaorire.akamaized.net/v1/master/a0d007312bfd99c47f76b77ae26b1ccdaae76cb1/puthiya_nim_https/240122/puthiya/playlist.m3u8
+#EXTINF:-1,Polimer News
+https://segment.yuppcdn.net/110322/polimernews/playlist.m3u8
+#EXTINF:-1,Sivan TV
+https://sivantv.livebox.co.in/sivantvhls/sivan.m3u8
+#EXTINF:-1,Samugam TV
+https://ca.streamjo.com/live/samugam.m3u8
+#EXTINF:-1,Thalaa TV
+https://streams2.sofast.tv/ptnr-yupptv/title-THALAA-TV-TAM_yupptv/v1/master/611d79b11b77e2f571934fd80ca1413453772ac7/2069c593-3c07-4d62-9d44-746be5c3a5d6/manifest.m3u8
+#EXTINF:-1,306 AEC HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2400/default_primary.mpd
+#EXTINF:-1,305 TVB Classic
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5016/default_primary.mpd
+#EXTINF:-1,311 AOD HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2706/default_ott.mpd
+#EXTINF:-1,310 TVB Jade HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2600/default_ott.mpd
+#EXTINF:-1,316 CTI Asia HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5017/default_ott.mpd
+#EXTINF:-1,319 TVB Xing He HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/401/default_ott.mpd
+#EXTINF:-1,320 TVBS Asia HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/402/default_ott.mpd
+#EXTINF:-1,325 Phoenix Channel HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/400/default_ott.mpd
+#EXTINF:-1,326 Phoenix News HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5009/default_ott.mpd
+#EXTINF:-1,333 Hua Hee Dai HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/2308/default_primary.mpd
+#EXTINF:-1,335 CCTV4
+https://linearjitp-playback.astro.com.my/dash-wv/linear/403/default_ott.mpd
+#EXTINF:-1,321 Celestial Classic Movies HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/100/default_ott.mpd
+#EXTINF:-1,300 iQIYI
+https://linearjitp-playback.astro.com.my/dash-wv/linear/1006/default_ott.mpd
+#EXTINF:-1,8TV
+https://linearjitp-playback.astro.com.my/dash-wv/linear/911/default_primary.mpd
+#EXTINF:-1,TVRI World
+https://ott-balancer.tvri.go.id/live/eds/TVRIWorld/hls/TVRIWorld.m3u8
+#EXTINF:-1,TVRI Nasional (720p)
+https://ott-balancer.tvri.go.id/live/eds/Nasional/hls/Nasional.m3u8
+#EXTINF:-1,Indosiar HD
+https://nextgenz.my.id/event/pidio/play.mpd?id=205&type=dash
+#EXTINF:-1,Magna Channel (1080p) [Not 24/7]
+https://edge.medcom.id/live-edge/smil:magna.smil/playlist.m3u8
+#EXTINF:-1,Bandung TV (360p)
+http://202.150.153.254:65500/bandungtvWEBSITE.m3u8
+#EXTINF:-1,Banten TV (720p) [Not 24/7]
+https://5bf7b725107e5.streamlock.net/bantentv/bantentv/playlist.m3u8
+#EXTINF:-1,Jogja TV
+https://stream.jogjatv.co.id/jtvlive/stream/index.m3u8
+#EXTINF:-1,Madu TV
+https://re1.siar.us/madutv/hd720/playlist.m3u8
+#EXTINF:-1,Nusantara TV
+https://nusantaratv.siar.us/nusantaratv/live/playlist.m3u8
+#EXTINF:-1,BN Channel
+http://cdn.nng.cloudns.us/live/m3u8/id/6183ec225226ccf.m3u8
+#EXTINF:-1,BTV
+https://op-flashcon-digdayaxenkoda.dens.tv/e6550891-6bef-42e1-bab9-13bf4af739ce/v0/stream.m3u8
+#EXTINF:-1,Garuda TV
+https://hgmtv.com:19360/garudatvlivestreaming/garudatvlivestreaming.m3u8
+#EXTINF:-1,Indonesiana TV
+https://tvstreamcast.com/indonesiana.m3u8
+#EXTINF:-1,Jagantara TV
+https://flv.intechmedia.net/live/ch119.m3u8
+#EXTINF:-1,MDTV
+https://op-flashcon-digdayahd-1.dens.tv/h/h223/02.m3u8
+#EXTINF:-1,MetroTV
+https://op-flashcon-digdayahd-1.dens.tv/h/h12/index.m3u8?|user-agent=Mozilla/5.0 (Windows NT 10.0; Win64; x64) AppleWebKit/537.36 (KHTML, like Gecko) Chrome/108.0.0.0 Safari/537.36
+#EXTINF:-1,Moji
+https://op-flashcon-digdayahd-1.dens.tv/h/h207/02.m3u8
+#EXTINF:-1,RCTI
+https://r-plus.sedotcw3.workers.dev/index.m3u8?id=rcti
+#EXTINF:-1,RTV
+https://op-flashcon-digdayahd-1.dens.tv/h/h10/01.m3u8
+#EXTINF:-1,Sin Po TV (Vidio)
+http://tvratu.my.id/nissa/index.mpd?id=19046&type=dash
+#EXTINF:-1,Tribunnews.Com
+https://d1zhs9dfs6uqpg.cloudfront.net/hls/X16J4FID/X16J4FID_720p30.m3u8
+#EXTINF:-1,TvOne
+https://op-flashcon-digdayahd-1.dens.tv/h/h40/01.m3u8
+#EXTINF:-1,Astro Oasis
+http://linearjitp-playback.astro.com.my/dash-wv/linear/2505/default_primary.mpd
+#EXTINF:-1,101 TV1 HD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/711/default_ott.mpd
+#EXTINF:-1,102 TV2 A
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5027/default_ott.mpd
+#EXTINF:-1,103 TV3 SD
+https://linearjitp-playback.astro.com.my/dash-wv/linear/809/default_primary.mpd
+#EXTINF:-1,404 Boo HD
+https://linearjitp-playback.astro.com.my/dash-wv/dashiso/2407/default_primary.mpd
+#EXTINF:-1,611 Ceria HD (Not 24H)
+https://linears2-playback.astro.com.my/vsg/41XdjPWIbZTJFidZQzUP4qamczZXPNhuWS_ntuLaLq-mg=4hiF/dash-wv/jitp-linearwm/2606/default_ott.mpd
+#EXTINF:-1,TV Okey
+https://linearjitp-playback.astro.com.my/dash-wv/linear/5072/default_primary.mpd
+#EXTINF:-1,122 TVS Sarawak
+http://linearjitp-playback.astro.com.my/dash-wv/linear/5021/default_primary.mpd
+#EXTINF:-1,149 TV9
+https://linearjitp-playback.astro.com.my/dash-wv/linear/705/default_primary.mpd
+#EXTINF:-1,501 ASTRO AWANI
+https://d2idp3hzkhjpih.cloudfront.net/out/v1/4b85d9c2bf97413eb0c9fd875599b837/index.m3u8
+#EXTINF:-1,FILEM MANTAP
+https://b27a6dd8a86c3e4ba93fbae22aaaac64.pmqrop.channel-assembly.mediatailor.ap-southeast-1.amazonaws.com/v1/channel/FAST_2/dash.mpd
+#EXTINF:-1,LAWAK SENTRAL
+https://b27a6dd8a86c3e4ba93fbae22aaaac64.pmqrop.channel-assembly.mediatailor.ap-southeast-1.amazonaws.com/v1/channel/FAST_3/dash.mpd
+#EXTINF:-1,Drama Hebat
+https://b27a6dd8a86c3e4ba93fbae22aaaac64.pmqrop.channel-assembly.mediatailor.ap-southeast-1.amazonaws.com/v1/channel/FAST_1/dash.mpd
+#EXTINF:-1,Drama Hotpot
+https://b27a6dd8a86c3e4ba93fbae22aaaac64.pmqrop.channel-assembly.mediatailor.ap-southeast-1.amazonaws.com/v1/channel/FAST_4/dash.mpd
+#EXTINF:-1,Travel&Taste
+https://b27a6dd8a86c3e4ba93fbae22aaaac64.pmqrop.channel-assembly.mediatailor.ap-southeast-1.amazonaws.com/v1/channel/FAST_5/dash.mpd
+#EXTINF:-1,114 TV Alhijrah
+https://linearjitp-playback.astro.com.my/dash-wv/dashiso/1113/default_ott.mpd
+#EXTINF:-1,113 TV6
+https://raw.githubusercontent.com/mystery75/m3u8/main/TV6.m3u8
+#EXTINF:-1,337 RTB Sukmaindera
+https://d1211whpimeups.cloudfront.net/smil:rtb1/playlist.m3u8
+#EXTINF:-1,338 RTB Aneka
+https://d1211whpimeups.cloudfront.net/smil:rtb2/chunklist_b1120000_sleng.m3u8
+#EXTINF:-1,Lead
+https://d1sq2slp9afh7o.cloudfront.net/smil:lead/chunklist_b2596000_slENG.m3u8
+#EXTINF:-1,RTM World
+https://d25tgymtnqzu8s.cloudfront.net/event/smil:event1/chunklist_b2596000_slENG.m3u8
+#EXTINF:-1,Aura
+https://d1sq2slp9afh7o.cloudfront.net/smil:aura/chunklist_b2596000_slENG.m3u8
+#EXTINF:-1,RTM Snap
+https://d1sq2slp9afh7o.cloudfront.net/smil:snap/playlist.m3u8?id=24099
+#EXTINF:-1,RTM Lead
+https://d1sq2slp9afh7o.cloudfront.net/smil:lead/playlist.m3u8?id=24101
+#EXTINF:-1,RTM Apetito
+https://d1sq2slp9afh7o.cloudfront.net/smil:apetito/playlist.m3u8?id=24100
+#EXTINF:-1,RTM Fitrah
+https://d1sq2slp9afh7o.cloudfront.net/smil:fitrah/playlist.m3u8?id=24103
+#EXTINF:-1,RTM Junior
+https://d1sq2slp9afh7o.cloudfront.net/smil:jr/playlist.m3u8?id=24104
+#EXTINF:-1,RTM Roll
+https://d1sq2slp9afh7o.cloudfront.net/smil:roll/playlist.m3u8?id=24095
+#EXTINF:-1,RTM Aura
+https://d1sq2slp9afh7o.cloudfront.net/smil:aura/playlist.m3u8?id=24102
+#EXTINF:-1,OH MY CERIA
+https://f9169865dbd747b4a24602e856a9c7a2.mediatailor.ap-southeast-1.amazonaws.com/v1/dash/951fbca46ac9b52422f8e3d6d4
