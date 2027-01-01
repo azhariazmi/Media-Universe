@@ -1,0 +1,98 @@
+
+#EXTM3U
+
+#EXTINF:-1 tvg-name="988 FM" tvg-logo="https://i.ibb.co/TDNR27Rw/988-Logo-Rebranding-3-1.gif" group-title="Malaysia",988 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/988_FMAAC.aac
+
+#EXTINF:-1 tvg-name="Al-Husnaa FM" tvg-logo="https://yt3.googleusercontent.com/EV0aKzO85tN9HtKja_XR7EFxBd3pZ_ApUdKquKg5WftNul_s9AEOt2SIWZlWbKzasYGfxNdge6A=s900-c-k-c0x00ffffff-no-rj" group-title="Malaysia",Al-Husnaa FM
+https://stream-178.zeno.fm/pyc8kax6f2zuv
+
+#EXTINF:-1 tvg-name="ASYIK FM" tvg-logo="https://i.ibb.co/3zdWD5z/s55250q.png" group-title="Malaysia",ASYIK FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/ASYIK_FMAAC.aac
+
+#EXTINF:-1 tvg-name="Bapakku FM" tvg-logo="https://i.ibb.co/GQPY5Dwv/unnamed.png" group-title="International",Bapakku FM
+https://servidor30-2.brlogic.com:7048/live?source=website
+
+#EXTINF:-1 tvg-name="Best 104 FM" tvg-logo="https://i.ibb.co/Dff2BPMr/images-7.jpg" group-title="Malaysia",Best 104 FM
+https://n06a-eu.rcs.revma.com/h34x4kgg9hhvv.m4a
+
+#EXTINF:-1 tvg-name="Best Fm" tvg-logo="https://mifntechnology.github.io/siaranMy/logo/bestfm.png" group-title="Malaysia",Best Fm
+https://mifntechnology.github.io/siaranMy/radio/BestFm/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Dance Radio" tvg-logo="https://i.ibb.co/rGKGRWwQ/images.jpg" group-title="Music & Dance",Dance Radio
+https://playerservices.streamtheworld.com/api/livestream-redirect/DANCEAAC.aac?dist=onlineradiobox
+
+#EXTINF:-1 tvg-name="ERA" tvg-logo="https://divign0fdw3sv.cloudfront.net/Images/ChannelLogo/contenthub/14_144.png" group-title="Malaysia",ERA
+https://stream.rcs.revma.com/crec9cmbv4uvv/5_169p6814wdxdj02/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Era" tvg-logo="https://mifntechnology.github.io/siaranMy/logo/Era.png" group-title="Malaysia",Era
+https://mifntechnology.github.io/siaranMy/radio/Era/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Fly FM" tvg-logo="https://i.ibb.co/twqgVkgx/images-8.jpg" group-title="Malaysia",Fly FM
+https://stream-eu-a.rcs.revma.com/q17aka9mtd3vv
+
+#EXTINF:-1 tvg-name="GEGAR" tvg-logo="https://divign0fdw3sv.cloudfront.net/Images/ChannelLogo/contenthub/22_144.png" group-title="Malaysia",GEGAR
+https://stream.rcs.revma.com/cn0zcqsbv4uvv/1_1x9iy8cr54xp802/playlist.m3u8
+
+#EXTINF:-1 tvg-name="HITZ" tvg-logo="https://divign0fdw3sv.cloudfront.net/Images/ChannelLogo/contenthub/17_144.png" group-title="Malaysia",HITZ
+https://stream.rcs.revma.com/488kt4sbv4uvv/4_wz3vwwfr778l02/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Hitz FM" tvg-logo="https://i.ibb.co/xt5cDjF6/images-6.jpg" group-title="Malaysia",Hitz FM
+https://stream-eu-a.rcs.revma.com/488kt4sbv4uvv/8_opjg7wavx08u02/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Hot Fm" tvg-logo="https://mifntechnology.github.io/siaranMy/logo/HotFm.png" group-title="Malaysia",Hot Fm
+https://mifntechnology.github.io/siaranMy/radio/HotFm/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Hot FM" tvg-logo="https://i.ibb.co/R446L2yJ/unnamed.webp" group-title="Malaysia",Hot FM
+https://stream.rcs.revma.com/drakdf8mtd3vv
+
+#EXTINF:-1 tvg-name="I Loved Techno" tvg-logo="https://i.ibb.co/qFmm0WFb/avatars-000233879926-izydzn-t240x240.jpg" group-title="Music & Dance",I Loved Techno
+https://streams.ilovemusic.de/iloveradio1.mp3
+
+#EXTINF:-1 tvg-name="Ibiza" tvg-logo="https://i.ibb.co/qM10N6sy/ibiza-malaysia.webp" group-title="Music & Dance",Ibiza
+http://server3.radio-streams.net:8028/
+
+#EXTINF:-1 tvg-name="Johor Fm" tvg-logo="https://mifntechnology.github.io/siaranMy/logo/JohorFm.png" group-title="Malaysia",Johor Fm
+https://mifntechnology.github.io/siaranMy/radio/JohorFm/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Johor FM" tvg-logo="https://i.ibb.co/WW5B8Xh9/images-3.jpg" group-title="Malaysia",Johor FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/JOHOR_FMAAC.m3u8
+
+#EXTINF:-1 tvg-name="MIX" tvg-logo="https://divign0fdw3sv.cloudfront.net/Images/ChannelLogo/contenthub/18_144.png" group-title="Malaysia",MIX
+https://stream.rcs.revma.com/v5pq3htbv4uvv/1_1iq54zaftd1pn02/playlist.m3u8
+
+#EXTINF:-1 tvg-name="MY" tvg-logo="https://divign0fdw3sv.cloudfront.net/Images/ChannelLogo/contenthub/15_144.png" group-title="Malaysia",MY
+https://stream.rcs.revma.com/hc3unrtbv4uvv/5_2nil8rpupjuw02/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Nasional FM" tvg-logo="https://i.ibb.co/cSGCfWw3/images-9.jpg" group-title="Malaysia",Nasional FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/NASIONAL_FMAAC.aac
+
+#EXTINF:-1 tvg-name="NasionalFm" tvg-logo="https://mifntechnology.github.io/siaranMy/logo/NasionalFm.png" group-title="Malaysia",NasionalFm
+https://mifntechnology.github.io/siaranMy/radio/NasionalFm/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Radio Klasik" tvg-logo="https://mifntechnology.github.io/siaranMy/logo/RadioKlasik.png" group-title="Malaysia",Radio Klasik
+https://mifntechnology.github.io/siaranMy/radio/RadioKlasik/playlist.m3u8
+
+#EXTINF:-1 tvg-name="RIA 897 FM" tvg-logo="https://i.ibb.co/VYLNWGMS/images.jpg" group-title="International",RIA 897 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/RIA897FMAAC.aac?dist=liveonlineradio
+
+#EXTINF:-1 tvg-name="Selangor FM" tvg-logo="https://i.ibb.co/4w4kH39R/images-5.jpg" group-title="Malaysia",Selangor FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/SELANGOR_FMAAC.aac
+
+#EXTINF:-1 tvg-name="SINAR" tvg-logo="https://divign0fdw3sv.cloudfront.net/Images/ChannelLogo/contenthub/26_144.png" group-title="Malaysia",SINAR
+https://stream.rcs.revma.com/azatk0tbv4uvv/5_38voejof20x202/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Sinar FM" tvg-logo="https://i.ibb.co/3Yy6hhN4/images-4.jpg" group-title="Malaysia",Sinar FM
+https://n08a-eu.rcs.revma.com/azatk0tbv4uvv/8_1ksmof3jo7vso02/playlist.m3u8
+
+#EXTINF:-1 tvg-name="Suria FM" tvg-logo="https://i.ibb.co/1YWtSMPj/Suria-Dengar.jpg" group-title="Malaysia",Suria FM
+https://22283.live.streamtheworld.com/SURIA_FMAAC.aac
+
+#EXTINF:-1 tvg-name="Technobase FM" tvg-logo="https://i.ibb.co/5hZ7m3p8/Techno-Base-FM-2.jpg" group-title="Music & Dance",Technobase FM
+https://mp3.stream.tb-group.fm/tb.mp3
+
+#EXTINF:-1 tvg-name="Warna 94.2 FM" tvg-logo="https://i.ibb.co/nqjSchvj/images.png" group-title="International",Warna 94.2 FM
+https://playerservices.streamtheworld.com/api/livestream-redirect/WARNA942FMAAC_SC
+
+#EXTINF:-1 tvg-name="Zayan" tvg-logo="https://i.ibb.co/3x9pth9/images-1.jpg" group-title="Malaysia",Zayan
+https://stream.rcs.revma.com/4p3nqmmbv4uvv/hls.m3u8
